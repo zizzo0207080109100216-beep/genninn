@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>杉並区立学校プール開放 講習資料</title>
+    <style>
+        /* 1. CSS部分：ここですべての見た目を定義 */
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #f0f2f5;
+            font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", sans-serif;
+            overflow: hidden;
+        }
+
+        #slider-container {
+            width: 95vw;
+            height: 90vh;
+            max-width: 850px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+        }
+
+        /* ページ番号を削除（非表示に設定） */
+        #page-indicator {
+            display: none;
+        }
+
+        #slider {
+            width: 100%;
+            height: 100%;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 40px 60px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            opacity: 0;
+            transition: opacity 0.4s ease-in-out;
+            background: white;
+            border-top: 10px solid #1a365d; /* 統一ネイビー */
+        }
+
+        .slide.active { opacity: 1; z-index: 5; }
+
+        /* 表紙 */
+        .slide-top {
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(to bottom, #f0f9ff, #ffffff);
+            border-top: 12px solid #3b82f6;
+        }
+        .slide-top .category { color: #3b82f6; font-weight: bold; margin-bottom: 15px; font-size: 1.1rem; }
+        .slide-top h1 { font-size: 2.4rem; color: #1a365d; line-height: 1.4; margin: 0; }
+        .slide-top .sub { font-size: 1.6rem; color: #475569; display: block; margin-top: 15px; font-weight: normal; }
+
+        /* 見出し */
+        .slide-header {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: #1a365d;
+            border-bottom: 3px solid #3b82f6;
+            margin-bottom: 25px;
+            padding-bottom: 8px;
+            width: fit-content;
+        }
+
+        /* コンテンツカード */
+        .section-card, .quiz-box {
+            background: #f8fafc;
+            padding: 25px;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            margin-bottom: 20px;
+        }
+
+        h3 { font-size: 1.3rem; color: #1e40af; margin: 0 0 15px 0; }
+        ul { font-size: 1.1rem; line-height: 1.8; color: #334155; margin: 0; }
+        li { margin-bottom: 10px; }
+
+        /* フロー図 */
+        .flow-container {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin: 20px 0;
+        }
+        .step {
+            border: 2px solid #3b82f6;
+            padding: 15px;
+            border-radius: 8px;
+            width: 28%;
+            text-align: center;
+            font-size: 1rem;
+            background: white;
+            font-weight: bold;
+        }
+        .step span { color: #ef4444; display: block; font-size: 0.9rem; margin-top: 5px; }
+        .arrow { color: #3b82f6; font-weight: bold; font-size: 1.2rem; }
+
+        /* テーブル */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 1.1rem;
+        }
+        .data-table th, .data-table td { padding: 15px; border: 1px solid #e2e8f0; }
+        .data-table th { background: #f1f5f9; color: #1a365d; text-align: left; }
+        .data-table td { text-align: center; font-weight: bold; }
+
+        /* 警告・強調 */
+        .alert-box {
+            background: #fef2f2;
+            color: #b91c1c;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 5px solid #ef4444;
+            margin-top: 10px;
+        }
+        .hl, .ans { color: #ef4444; font-weight: bold; }
+
+        /* 最後のメッセージ */
+        .last-msg {
+            text-align: center;
+            color: #1a365d;
+            font-size: 2.2rem;
+            margin-top: auto;
+            padding-bottom: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div id="slider-container" onclick="nextSlide()">
+  <div id="slider">
+    <div class="slide active slide-top">
+      <div class="category">2026年度（令和8年）</div>
+      <h1>杉並区立学校プール開放<br><span class="sub">警備・監視業務 現任教育講習</span></h1>
+    </div>
+
+    <div class="slide">
+      <div class="slide-header">1. 監視員の「目」と「役割」</div>
+      <div class="section-card">
+        <h3>■ 監視の鉄則</h3>
+        <ul>
+          <li><strong>絶え間ない視線移動</strong><br>常に全体を広く見渡し、異常を早期発見。</li>
+          <li><strong>各時間の水底確認</strong><br>排水口・コースロープ下・階段付近を目視。</li>
+          <li><strong>私語・スマホ厳禁</strong><br>数秒のよそ見が事故に直結します。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="slide">
+      <div class="slide-header">2. 緊急時（溺水・負傷）の体制</div>
+      <div class="flow-container">
+        <div class="step">発見者<br><span>笛・声</span></div>
+        <div class="arrow">➡</div>
+        <div class="step">救護員<br><span>AED</span></div>
+        <div class="arrow">➡</div>
+        <div class="step">責任者<br><span>119番</span></div>
+      </div>
+      <div class="alert-box">
+        <strong>119番通報の例：</strong><br>
+        「〇〇学校プールです。〇歳位が溺れ、現在AEDを使用中です。誘導員を配置します」
+      </div>
+    </div>
+
+    <div class="slide">
+      <div class="slide-header">3. 命に関わる「水質」の管理</div>
+      <table class="data-table">
+        <thead>
+          <tr><th>項目</th><th>基準値</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>遊離残留塩素</td><td class="hl">0.6 〜 1.0 mg/l</td></tr>
+          <tr><td>pH値</td><td class="hl">5.8 〜 8.6</td></tr>
+          <tr><td>透明度</td><td class="hl">水底が鮮明であること</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="slide">
+      <div class="slide-header">4. 接遇と施設への配慮</div>
+      <div class="section-card">
+        <ul>
+          <li><strong>入場制限：</strong>丁寧に状況を説明する。</li>
+          <li><strong>学校施設の保護：</strong>土足厳禁場所の遵守。</li>
+          <li><strong>清掃の徹底：</strong>更衣室・トイレ等を完璧に清掃。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="slide">
+      <div class="slide-header">本日の振り返り</div>
+      <div class="quiz-box">
+        <p>1. 塩素濃度の下限値は？ ➡ <span class="ans">0.4mg/l</span></p>
+        <p>2. 入替時の重要作業は？ ➡ <span class="ans">水底確認</span></p>
+        <p>3. 事故時の第一連絡先は？ ➡ <span class="ans">119番</span></p>
+      </div>
+      <h2 class="last-msg">安全はすべてに優先する</h2>
+    </div>
+  </div>
+</div>
+
+<script>
+    /* 2. JavaScript部分：クリックで進む */
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+
+    function showSlide(index) {
+        slides.forEach(s => s.classList.remove('active'));
+        slides[index].classList.add('active');
+    }
+
+    function nextSlide() {
+        currentSlide = (currentSlide + 1) % slides.length;
+        showSlide(currentSlide);
+    }
+
+    // キーボード（左右キー）でも操作可能に
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === ' ') {
+            nextSlide();
+        } else if (e.key === 'ArrowLeft') {
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+            showSlide(currentSlide);
+        }
+    });
+</script>
+
+</body>
+</html>
